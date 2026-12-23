@@ -75,7 +75,7 @@ export default function CurtainSplitHero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate flex h-[max(36rem,100svh)] cursor-pointer select-none items-center justify-center overflow-hidden bg-background [container-type:size]"
+      className="relative isolate flex h-[max(36rem,calc(100svh-5rem-env(safe-area-inset-bottom)))] cursor-pointer select-none items-center justify-center overflow-hidden bg-background [container-type:size]"
       onClick={() => setOpen(value => !value)}
       onWheel={event => {
         if (!event.ctrlKey && Math.abs(event.deltaY) > 2) setOpen(event.deltaY > 0);
@@ -112,7 +112,7 @@ export default function CurtainSplitHero() {
         type="button"
         aria-expanded={open}
         aria-controls="hero-title"
-        className="absolute bottom-[5cqh] flex cursor-pointer items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-xs font-semibold text-primary-dark hover:border-primary focus-visible:outline-2 focus-visible:outline-primary"
+        className="absolute bottom-[max(4rem,7cqh)] flex cursor-pointer items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-xs font-semibold text-primary-dark hover:border-primary focus-visible:outline-2 focus-visible:outline-primary"
       >
         <span className={`size-1.5 rounded-full ${open ? "bg-primary" : "bg-secondary"}`} />
         {open ? "Close curtain" : "Open curtain"}
