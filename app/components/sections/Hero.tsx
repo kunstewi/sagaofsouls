@@ -79,10 +79,9 @@ export default function CurtainSplitHero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate flex h-[max(36rem,calc(100svh-5rem-env(safe-area-inset-bottom)))] cursor-pointer select-none items-center justify-center overflow-hidden bg-background [container-type:size]"
-      onClick={() => setOpen(value => !value)}
+      className="relative isolate flex h-[max(36rem,calc(100svh-5rem-env(safe-area-inset-bottom)))] select-none items-center justify-center overflow-hidden bg-background [container-type:size]"
       onWheel={event => {
-        if (!event.ctrlKey && Math.abs(event.deltaY) > 2) setOpen(event.deltaY > 0);
+        if (!event.ctrlKey && event.deltaY > 2) setOpen(true);
       }}
       onPointerMove={event => {
         if (reduce || event.pointerType !== "mouse") return;
@@ -96,15 +95,21 @@ export default function CurtainSplitHero() {
       }}
     >
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[24px_24px] opacity-50 mask-radial-from-10% mask-radial-to-80%" />
-      <motion.div style={{ opacity, y }} className="flex w-[51%] flex-col items-center text-center">
-        <span className="text-[clamp(0.56rem,1vw,0.75rem)] font-bold uppercase tracking-[0.22em] text-primary">
-            Saga Of Souls
-        </span>
-        <h1 id="hero-title" className="mt-5 text-[min(8.3vw,13cqh)] leading-[0.92] font-medium tracking-[-0.045em]">
+      <motion.div style={{ opacity, y }} className="flex w-[51%] flex-col items-center text-center mix-blend-multiply">
+        <Image
+          src="/logo.png"
+          alt="Saga of Souls"
+          width={1254}
+          height={1254}
+          sizes="(max-width: 480px) 36vw, 176px"
+          loading="eager"
+          className="h-auto w-[min(36cqw,19cqh,11rem)]"
+        />
+        <h1 id="hero-title" className="mt-[1.5cqh] text-[min(7.4vw,9cqh)] leading-[0.92] font-medium tracking-[-0.045em]">
           Best Bengali<br />
           <em className="text-primary">Wedding Photographers.</em>
         </h1>
-        <motion.div style={{ scaleX: opacity }} className="my-6 h-px w-16 bg-primary" />
+        <motion.div style={{ scaleX: opacity }} className="my-[2cqh] h-px w-16 bg-primary" />
         <p className="max-w-[36ch] text-xs leading-relaxed text-secondary sm:text-base">
           We capture emotions in its purests form. 
         </p>
@@ -118,10 +123,7 @@ export default function CurtainSplitHero() {
         aria-controls="hero-title"
         aria-label={open ? "Close curtain" : "Open curtain"}
         title={open ? "Close curtain" : "Open curtain"}
-        onClick={event => {
-          event.stopPropagation();
-          setOpen(value => !value);
-        }}
+        onClick={() => setOpen(value => !value)}
         className="absolute bottom-[max(4rem,7cqh)] z-20 grid size-11 cursor-pointer place-items-center rounded-full border border-secondary/20 bg-secondary/10 text-secondary shadow-sm transition-colors hover:border-secondary/40 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">
