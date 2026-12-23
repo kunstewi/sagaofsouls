@@ -168,13 +168,9 @@ export default function YouTubePlayer({ videoId }: { videoId: string }) {
             ? { opacity: 1, y: 0, scale: 1 }
             : { opacity: 0, y: 48, scale: 0.96 }}
           transition={{ duration: reduce ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="relative rounded-[1.5rem] border border-solid border-primary bg-background p-2 shadow-[0_24px_60px_-24px] shadow-primary-dark/25 sm:rounded-[2rem] sm:p-4"
+          className="relative rounded-[25px] border-[6px] border-solid border-primary bg-background p-[3px] shadow-[0_24px_60px_-24px] shadow-primary-dark/25 sm:rounded-[30px] sm:border-[10px] sm:p-1"
         >
-          <div aria-hidden="true" className="pointer-events-none absolute inset-1 rounded-[1.25rem] border border-solid border-primary sm:inset-2 sm:rounded-[1.5rem]">
-            <span className="absolute top-0 left-1/2 size-2 -translate-1/2 rotate-45 bg-primary ring-4 ring-background" />
-            <span className="absolute bottom-0 left-1/2 size-2 -translate-x-1/2 translate-y-1/2 rotate-45 bg-primary ring-4 ring-background" />
-          </div>
-          <div className="relative aspect-video min-h-[200px] overflow-hidden rounded-2xl bg-foreground ring-1 ring-primary-dark">
+          <div className="relative aspect-video min-h-[200px] overflow-hidden rounded-2xl bg-foreground">
             <div ref={host} className="size-full [&>iframe]:size-full" />
             {(!player || failed) && (
               <a href={`https://www.youtube.com/watch?v=${videoId}`}
