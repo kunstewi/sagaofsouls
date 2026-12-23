@@ -56,6 +56,10 @@ export default function CurtainSplitHero() {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(true);
   const progress = useSpring(0, SPRING_CONFIG);
+  const curtain = useTransform(progress, [0, 1], [
+    "M3 4H12Q12 11 12 14L12 21H3Z",
+    "M3 4H12Q11 11 6 14L8 21H3Z",
+  ]);
   const pointerX = useSpring(0, SPRING_CONFIG);
   const pointerY = useSpring(0, SPRING_CONFIG);
   const opacity = useTransform(progress, [0.55, 1], [0, 1]);
@@ -112,10 +116,20 @@ export default function CurtainSplitHero() {
         type="button"
         aria-expanded={open}
         aria-controls="hero-title"
-        className="absolute bottom-[max(4rem,7cqh)] flex cursor-pointer items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-xs font-semibold text-primary-dark hover:border-primary focus-visible:outline-2 focus-visible:outline-primary"
+        aria-label={open ? "Close curtain" : "Open curtain"}
+        title={open ? "Close curtain" : "Open curtain"}
+        onClick={event => {
+          event.stopPropagation();
+          setOpen(value => !value);
+        }}
+        className="absolute bottom-[max(4rem,7cqh)] z-20 grid size-11 cursor-pointer place-items-center rounded-full border border-secondary/20 bg-secondary/10 text-secondary shadow-sm transition-colors hover:border-secondary/40 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
       >
-        <span className={`size-1.5 rounded-full ${open ? "bg-primary" : "bg-secondary"}`} />
-        {open ? "Close curtain" : "Open curtain"}
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">
+          <path d="M1.5 4h21" />
+          <motion.path d={curtain} fill="currentColor" fillOpacity={0.18} />
+          <motion.path d={curtain} transform="translate(24 0) scale(-1 1)" fill="currentColor" fillOpacity={0.18} />
+          <path d="M6 4v5m12-5v5" />
+        </svg>
       </button>
     </section>
   );
