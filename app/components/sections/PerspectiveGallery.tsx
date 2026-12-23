@@ -1,17 +1,25 @@
 "use client";
+import Image from "next/image";
 import { useRef, useState } from "react";
 import ButtonCreativeRight from "../ui/ButtonCreativeRight";
 
 
-export type GalleryItem = { title: string; subtitle: string; hue: number };
+export type GalleryItem = {
+  src: string;
+  alt: string;
+  title?: string;
+  subtitle?: string;
+};
 
 const defaults: GalleryItem[] = [
-  { title: "Dawn", subtitle: "Warm light, long shadows", hue: 40 },
-  { title: "Tide", subtitle: "Slow blues and greens", hue: 200 },
-  { title: "Ember", subtitle: "Low glow, high contrast", hue: 20 },
-  { title: "Moss", subtitle: "Soft, quiet, organic", hue: 140 },
-  { title: "Dusk", subtitle: "Rose into charcoal", hue: 350 },
-  { title: "Sand", subtitle: "Dry, bright, minimal", hue: 85 },
+  { src: "https://cdn.21st.dev/assets/mirror/e7/e7a332af3b7d4f1d9ed407976bcbb4515dff5926b4e5e21643141559e2ca9b72.jpg", alt: "Villa" },
+  { src: "https://cdn.21st.dev/assets/mirror/11/1196eabb585176bc09874d358e4acb3c736f45f074651bac3008af3434aae79c.jpg", alt: "Pavilion" },
+  { src: "https://cdn.21st.dev/assets/mirror/d6/d6fdc6667dca3237659ff8d3b71bdf2fd9d8eb705098e54bf84edb2aa4d7854b.jpg", alt: "Mansion" },
+  { src: "https://cdn.21st.dev/assets/mirror/ef/efc2962ee9f3e9dc43ffbc5398e06e554ca8f08d7eef93e5b6589dc7aa5e5aee.jpg", alt: "Interior" },
+  { src: "https://cdn.21st.dev/assets/mirror/b1/b1ff84a0e2287cc671952a2d44ecfa693a2fc16085ba564f275ab1c28db645db.jpg", alt: "Courtyard" },
+  { src: "https://cdn.21st.dev/assets/mirror/44/447a16d360600da40bac95afbf1210dfec0719114b797697ce877e26bca54ceb.jpg", alt: "Facade" },
+  { src: "https://cdn.21st.dev/assets/mirror/48/48db070b82ddcf8b658c59af85c75da59a27c6e58a5f00516c5f04e2bb56bfcc.jpg", alt: "Loft" },
+  { src: "https://cdn.21st.dev/assets/mirror/03/034fafd261aa494f27831b60b82214ed41742abde84ff88545b7f0d4537a1688.jpg", alt: "Concrete" },
 ];
 
 export function PerspectiveGallery({
@@ -73,7 +81,7 @@ export function PerspectiveGallery({
           const angle = -Math.sign(distance) * Math.min(depth, 1.4) * 38;
           return (
             <div
-              key={it.title}
+              key={it.src}
               className="absolute top-0 left-1/2 h-full w-[min(22.5rem,67vw)] motion-safe:transition-[transform,opacity] motion-safe:duration-500 motion-safe:ease-out"
               style={{
                 transform: `translate3d(calc(-50% + ${distance} * min(44vw, 310px)), 0, ${-depth * 110}px) rotateY(${angle}deg) scale(${1 - depth * 0.04})`,
@@ -83,19 +91,25 @@ export function PerspectiveGallery({
             >
               <button
                 type="button"
-                aria-label={`${it.title}, ${it.subtitle}`}
                 aria-current={i === active}
                 tabIndex={-1}
                 onClick={() => { if (!swiped.current) setActive(i); }}
                 className="relative block cursor-pointer size-full overflow-hidden rounded-3xl border border-border text-left shadow-2xl shadow-foreground/25 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                style={{ background: `radial-gradient(120% 90% at 25% 15%, oklch(0.88 0.13 ${it.hue}), transparent 55%), radial-gradient(100% 80% at 85% 90%, oklch(0.55 0.17 ${it.hue + 40}), transparent 60%), oklch(0.28 0.05 ${it.hue + 20})` }}
               >
-                <span aria-hidden="true" className="absolute inset-0 opacity-30 mix-blend-overlay [background-image:repeating-linear-gradient(115deg,transparent_0_14px,rgba(255,255,255,.35)_14px_15px)]" />
-                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1/2 bg-linear-to-b from-white/25 to-transparent" />
-                <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-foreground/90 to-transparent p-5 pt-12 text-background">
-                  <span className="block text-lg font-semibold tracking-tight">{it.title}</span>
-                  <span className="block text-xs text-background/75">{it.subtitle}</span>
-                </span>
+                <Image
+                  src={it.src}
+                  alt={it.alt}
+                  fill
+                  unoptimized
+                  draggable={false}
+                  className="object-cover"
+                />
+                {(it.title || it.subtitle) && (
+                  <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-foreground/90 to-transparent p-5 pt-12 text-background">
+                    {it.title && <span className="block text-lg font-semibold tracking-tight">{it.title}</span>}
+                    {it.subtitle && <span className="block text-xs text-background/75">{it.subtitle}</span>}
+                  </span>
+                )}
               </button>
             </div>
           );
