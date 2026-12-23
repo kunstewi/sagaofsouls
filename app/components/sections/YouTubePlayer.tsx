@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import Script from "next/script";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 type Player = {
   mute(): void;
@@ -33,6 +33,41 @@ declare global {
     YT?: YouTubeAPI;
     onYouTubeIframeAPIReady?: () => void;
   }
+}
+
+function FloralBorder() {
+  const id = useId();
+  return (
+    <svg aria-hidden="true" className="pointer-events-none absolute inset-0 size-full overflow-visible">
+      <defs>
+        <g id={`${id}-sprig`}>
+          <path fill="#ad803c" d="M13 0Q5 0 2-8Q10-8 13 0M35 0Q43 0 46-8Q38-8 35 0" />
+          <g transform="translate(24 1)" fill="#c24c50" stroke="#8a0002" strokeWidth=".8">
+            {[-72, -36, 0, 36, 72].map(angle => (
+              <path key={angle} transform={`rotate(${angle})`}
+                d="M0 0C-3-3-7-14 0-15C7-14 3-3 0 0Z" />
+            ))}
+            <circle r="5" fill="#f5bf63" />
+          </g>
+          <circle cx="24" cy="-7" r="1.2" fill="#ffe2a4" />
+        </g>
+        <pattern id={`${id}-row`} patternUnits="userSpaceOnUse" width="48" height="16" y="-16">
+          <use href={`#${id}-sprig`} y="16" />
+        </pattern>
+        <pattern id={`${id}-column`} href={`#${id}-row`} patternTransform="rotate(-90)" />
+      </defs>
+      {[1, -1].map(direction => (
+        <g key={direction}>
+          <svg x="24" y={direction === 1 ? 0 : "100%"} width="calc(100% - 48px)" height="16" overflow="visible">
+            <rect y="-16" width="100%" height="16" transform={`scale(1 ${direction})`} fill={`url(#${id}-row)`} />
+          </svg>
+          <svg x={direction === 1 ? 0 : "100%"} y="24" width="16" height="calc(100% - 48px)" overflow="visible">
+            <rect x="-16" width="16" height="100%" transform={`scale(${direction} 1)`} fill={`url(#${id}-column)`} />
+          </svg>
+        </g>
+      ))}
+    </svg>
+  );
 }
 
 export default function YouTubePlayer({ videoId }: { videoId: string }) {
@@ -144,7 +179,7 @@ export default function YouTubePlayer({ videoId }: { videoId: string }) {
   }, [player, visible, reduce, failed]);
 
   return (
-    <section aria-label="Featured film" className="px-2 pt-16 pb-32 sm:px-[3vw]">
+    <section aria-label="Featured film" className="px-5 pt-20 pb-32 sm:px-[max(20px,3vw)]">
       {load && <Script src="https://www.youtube.com/iframe_api" onError={() => setFailed(true)} />}
       <div ref={frame} className="relative mx-auto w-full max-w-[min(96rem,150svh)]">
         {showSound && !failed && (
@@ -154,7 +189,7 @@ export default function YouTubePlayer({ videoId }: { videoId: string }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: reduce ? 0 : 0.2 }}
-            className="absolute bottom-full left-1/2 mb-3 flex -translate-x-1/2 cursor-pointer items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-background shadow-md hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="absolute bottom-full left-1/2 mb-6 flex -translate-x-1/2 cursor-pointer items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-background shadow-md hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M11 4 5 9H2v6h3l6 5zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" />
@@ -168,19 +203,22 @@ export default function YouTubePlayer({ videoId }: { videoId: string }) {
             ? { opacity: 1, y: 0, scale: 1 }
             : { opacity: 0, y: 48, scale: 0.96 }}
           transition={{ duration: reduce ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="relative rounded-[25px] border-[6px] border-solid border-primary bg-background p-[3px] shadow-[0_24px_60px_-24px] shadow-primary-dark/25 sm:rounded-[30px] sm:border-[10px] sm:p-1"
+          className="relative"
         >
-          <div className="relative aspect-video min-h-[200px] overflow-hidden rounded-2xl bg-foreground">
-            <div ref={host} className="size-full [&>iframe]:size-full" />
-            {(!player || failed) && (
-              <a href={`https://www.youtube.com/watch?v=${videoId}`}
-                className="absolute inset-0 grid place-items-center bg-cover bg-center"
-                style={{ backgroundImage: `url(https://i.ytimg.com/vi/${videoId}/hqdefault.jpg)` }}>
-                <span className="rounded-full bg-background px-5 py-3 text-sm font-semibold text-primary">
-                  {failed ? "Watch on YouTube" : "▶ Play on YouTube"}
-                </span>
-              </a>
-            )}
+          <FloralBorder />
+          <div className="relative rounded-[25px] border-[6px] border-solid border-primary bg-background p-[3px] shadow-[0_24px_60px_-24px] shadow-primary-dark/25 sm:rounded-[30px] sm:border-[10px] sm:p-1">
+            <div className="relative aspect-video min-h-[200px] overflow-hidden rounded-2xl bg-foreground">
+              <div ref={host} className="size-full [&>iframe]:size-full" />
+              {(!player || failed) && (
+                <a href={`https://www.youtube.com/watch?v=${videoId}`}
+                  className="absolute inset-0 grid place-items-center bg-cover bg-center"
+                  style={{ backgroundImage: `url(https://i.ytimg.com/vi/${videoId}/hqdefault.jpg)` }}>
+                  <span className="rounded-full bg-background px-5 py-3 text-sm font-semibold text-primary">
+                    {failed ? "Watch on YouTube" : "▶ Play on YouTube"}
+                  </span>
+                </a>
+              )}
+            </div>
           </div>
         </motion.div>
       </div>
