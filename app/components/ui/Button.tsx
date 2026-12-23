@@ -1,18 +1,25 @@
-'use client';
+import Link from "next/link";
 
-function ButtonCreativeTop() {
+type ButtonProps = {
+  href: string;
+  children: string;
+};
+
+export default function ButtonCreativeTop({ href, children }: ButtonProps) {
   return (
-    <>
-      <div className='group relative cursor-pointer p-2 w-32 border border-primary bg-white rounded-full overflow-hidden text-black text-center font-semibold'>
-        <span className='translate-y-0 group-hover:-translate-y-12 group-hover:opacity-0 transition-all duration-300 inline-block'>
-          Our Work
-        </span>
-        <div className='flex gap-2 text-white bg-primary z-10 items-center absolute left-0 top-0 h-full w-full justify-center translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 rounded-full group-hover:rounded-none '>
-          <span>Our Work</span>
-        </div>
-      </div>
-    </>
+    <Link
+      href={href}
+      className="group relative inline-flex h-11 w-32 items-center justify-center overflow-hidden rounded-full border border-primary bg-primary text-center font-semibold text-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+    >
+      <span className="group-hover:-translate-y-12 group-hover:opacity-0 group-focus-visible:-translate-y-12 group-focus-visible:opacity-0 motion-safe:transition-all motion-safe:duration-300">
+        {children}
+      </span>
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 flex translate-y-12 items-center justify-center rounded-full bg-white text-primary opacity-0 group-hover:translate-y-0 group-hover:rounded-none group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:rounded-none group-focus-visible:opacity-100 motion-safe:transition-all motion-safe:duration-300"
+      >
+        {children}
+      </span>
+    </Link>
   );
 }
-
-export default ButtonCreativeTop;

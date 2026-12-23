@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import ButtonCreativeTop from "../ui/Button";
 import { motion, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { useEffect, useState } from "react";
 import { weddingPhotos as IMAGES } from "./weddingPhotos";
@@ -33,7 +34,7 @@ function CurtainCard({ index, progress, pointerX, pointerY }: CardProps) {
   return (
     <motion.div
       style={{ x, y, rotate }}
-      className="absolute w-[min(18cqw,13cqh)] md:w-[min(16cqw,15cqh)] hover:z-10"
+      className="absolute w-[min(28cqw,21cqh)] md:w-[min(25cqw,24cqh)] hover:z-10"
     >
       <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-surface shadow-xl shadow-foreground/20 ring-1 ring-foreground/10 motion-safe:transition-transform motion-safe:hover:scale-110">
         <Image src={IMAGES[index].src} alt={IMAGES[index].alt} fill unoptimized loading="eager" draggable={false} className="object-cover" />
@@ -103,6 +104,10 @@ export default function CurtainSplitHero() {
         <p className="max-w-[36ch] text-xs leading-relaxed text-secondary sm:text-base">
           We capture emotions in its purests form. 
         </p>
+        <div inert={!open} className="mt-[2.5cqh] flex flex-col items-center gap-2 sm:flex-row sm:gap-4">
+          <ButtonCreativeTop href="/faq">FAQs</ButtonCreativeTop>
+          <ButtonCreativeTop href="/contact">Get a Quote</ButtonCreativeTop>
+        </div>
       </motion.div>
       {IMAGES.map(({ src }, index) => (
         <CurtainCard key={src} {...{ index, progress, pointerX, pointerY }} />
@@ -114,7 +119,7 @@ export default function CurtainSplitHero() {
         aria-label={open ? "Close curtain" : "Open curtain"}
         title={open ? "Close curtain" : "Open curtain"}
         onClick={() => setOpen(value => !value)}
-        className="absolute bottom-[max(4rem,7cqh)] z-20 grid size-11 cursor-pointer place-items-center rounded-full border border-secondary/20 bg-secondary/10 text-secondary shadow-sm transition-colors hover:border-secondary/40 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+        className="absolute bottom-[2cqh] z-20 grid size-11 cursor-pointer place-items-center rounded-full border border-secondary/20 bg-secondary/10 text-secondary shadow-sm transition-colors hover:border-secondary/40 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">
           <path d="M1.5 4h21" />
