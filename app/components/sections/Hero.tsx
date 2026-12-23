@@ -121,7 +121,7 @@ export default function CurtainSplitHero() {
         aria-label={open ? "Close curtain" : "Open curtain"}
         title={open ? "Close curtain" : "Open curtain"}
         onClick={() => setOpen(value => !value)}
-        className="absolute bottom-[2cqh] z-20 grid size-11 cursor-pointer place-items-center rounded-full border border-secondary/20 bg-secondary/10 text-secondary shadow-sm transition-colors hover:border-secondary/40 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+        className="absolute bottom-[4cqh] z-20 grid size-11 cursor-pointer place-items-center rounded-full border border-secondary/20 bg-secondary/10 text-secondary shadow-sm transition-colors hover:border-secondary/40 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">
           <path d="M1.5 4h21" />
