@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { weddingPhotos } from "./weddingPhotos";
+import { weddingPhotos } from "../../data/weddingPhotos";
 import { useRef, useState } from "react";
 import ButtonCreativeRight from "../ui/ButtonCreativeRight";
 
