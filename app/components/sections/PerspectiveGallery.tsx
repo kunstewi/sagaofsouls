@@ -50,7 +50,11 @@ export function PerspectiveGallery({
       }}
       className={`flex flex-col items-center overflow-hidden bg-background px-6 pt-4 pb-36 text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary ${className ?? ""}`}
     >
-      <h2 className="max-w-2xl text-balance text-center text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">{title}</h2>
+      <h2 className="max-w-2xl text-balance text-center text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
+        {title.endsWith("wedding") ? (
+          <>{title.slice(0, -7)}<span className="text-primary">wedding</span></>
+        ) : title}
+      </h2>
       <p className="mt-4 text-center text-sm text-secondary">{description}</p>
 
       <div

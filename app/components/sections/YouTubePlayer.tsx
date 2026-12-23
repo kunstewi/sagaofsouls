@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import Script from "next/script";
 import { useEffect, useId, useRef, useState } from "react";
+import ButtonCreativeRight from "../ui/ButtonCreativeRight";
 
 type Player = {
   mute(): void;
@@ -180,6 +181,9 @@ export default function YouTubePlayer({ videoId }: { videoId: string }) {
 
   return (
     <section aria-label="Featured film" className="px-5 pt-20 pb-32 sm:px-[max(20px,3vw)]">
+      <h2 className="mb-20 text-center text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
+        Featured <span className="text-primary">Film</span>
+      </h2>
       {load && <Script src="https://www.youtube.com/iframe_api" onError={() => setFailed(true)} />}
       <div ref={frame} className="relative mx-auto w-full max-w-[min(96rem,150svh)]">
         {showSound && !failed && (
@@ -221,6 +225,9 @@ export default function YouTubePlayer({ videoId }: { videoId: string }) {
             </div>
           </div>
         </motion.div>
+      </div>
+      <div className="mt-12 flex justify-center">
+        <ButtonCreativeRight href="/films">Explore more films</ButtonCreativeRight>
       </div>
     </section>
   );
