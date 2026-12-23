@@ -5,7 +5,7 @@ import ButtonCreativeTop from "../ui/Button";
 import Blocks from "../ui/Blocks";
 import { motion, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { useEffect, useState } from "react";
-import { weddingPhotos as IMAGES } from "./weddingPhotos";
+import { weddingPhotos as IMAGES } from "../../data/weddingPhotos";
 
 const SPRING_CONFIG = { stiffness: 65, damping: 22, mass: 0.5 };
 
