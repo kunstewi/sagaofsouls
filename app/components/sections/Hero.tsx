@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import ButtonCreativeTop from "../ui/Button";
+import Blocks from "../ui/Blocks";
 import { motion, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { useEffect, useState } from "react";
 import { weddingPhotos as IMAGES } from "./weddingPhotos";
@@ -87,7 +88,7 @@ export default function CurtainSplitHero() {
         pointerY.set(0);
       }}
     >
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[24px_24px] opacity-50 mask-radial-from-10% mask-radial-to-80%" />
+      <Blocks />
       <motion.div style={{ opacity, y }} className="flex w-[51%] flex-col items-center text-center mix-blend-multiply">
         <Image
           src="/logo.png"
