@@ -86,25 +86,25 @@ export default function CurtainSplitHero() {
       }}
     >
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[24px_24px] opacity-50 mask-radial-from-10% mask-radial-to-80%" />
-      <motion.div style={{ opacity, y }} className="flex w-[51%] flex-col items-center text-center mix-blend-multiply">
+      <motion.div style={{ opacity, y }} className="flex w-[51%] flex-col pb-10 items-center text-center mix-blend-multiply">
         <Image
           src="/logo.png"
           alt="Saga of Souls"
           width={1254}
           height={1254}
-          sizes="(max-width: 480px) 36vw, 176px"
+          sizes="(max-width: 520px) 40vw, 208px"
           loading="eager"
-          className="h-auto w-[min(36cqw,19cqh,11rem)]"
+          className="h-auto w-[min(40cqw,22cqh,13rem)]"
         />
-        <h1 id="hero-title" className="mt-[1.5cqh] text-[min(7.4vw,9cqh)] leading-[0.92] font-medium tracking-[-0.045em]">
+        <h1 id="hero-title" className="mt-[1.5cqh] text-[min(8cqw,10cqh)] leading-[0.92] font-medium tracking-[-0.045em]">
           Best Bengali<br />
           <em className="text-primary">Wedding Photographers.</em>
         </h1>
-        <motion.div style={{ scaleX: opacity }} className="my-[2cqh] h-px w-16 bg-primary" />
-        <p className="max-w-[36ch] text-xs leading-relaxed text-secondary sm:text-base">
+        <motion.div style={{ scaleX: opacity }} className="my-[2cqh] h-px w-20 bg-primary" />
+        <p className="max-w-[36ch] text-sm leading-relaxed text-secondary sm:text-base lg:text-lg">
           We capture emotions in its purests form. 
         </p>
-        <div inert={!open} className="mt-[2.5cqh] flex flex-col items-center gap-2 sm:flex-row sm:gap-4">
+        <div inert={!open} className="mt-[2.5cqh] flex flex-col items-center gap-2 sm:flex-row sm:gap-4 [&>a]:h-12 [&>a]:w-[min(40cqw,9rem)] sm:[&>a]:w-[min(21cqw,9rem)] lg:[&>a]:text-lg">
           <ButtonCreativeTop href="/faq">FAQs</ButtonCreativeTop>
           <ButtonCreativeTop href="/contact">Get a Quote</ButtonCreativeTop>
         </div>

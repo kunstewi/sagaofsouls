@@ -16,7 +16,7 @@ export default function ButtonCreativeTop({ href, children }: ButtonProps) {
       </span>
       <span
         aria-hidden="true"
-        className="absolute inset-0 flex translate-y-12 items-center justify-center rounded-full bg-white text-primary opacity-0 group-hover:translate-y-0 group-hover:rounded-none group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:rounded-none group-focus-visible:opacity-100 motion-safe:transition-all motion-safe:duration-300"
+        className="absolute inset-0 flex translate-y-12 items-center justify-center rounded-full bg-primary-dark text-background opacity-0 group-hover:translate-y-0 group-hover:rounded-none group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:rounded-none group-focus-visible:opacity-100 motion-safe:transition-all motion-safe:duration-300"
       >
         {children}
       </span>
