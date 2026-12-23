@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { weddingPhotos } from "./weddingPhotos";
 import { useRef, useState } from "react";
 import ButtonCreativeRight from "../ui/ButtonCreativeRight";
 
@@ -9,21 +10,10 @@ export type GalleryItem = {
   alt: string;
 };
 
-const defaults: GalleryItem[] = [
-  { src: "https://cdn.21st.dev/assets/mirror/e7/e7a332af3b7d4f1d9ed407976bcbb4515dff5926b4e5e21643141559e2ca9b72.jpg", alt: "Villa" },
-  { src: "https://cdn.21st.dev/assets/mirror/11/1196eabb585176bc09874d358e4acb3c736f45f074651bac3008af3434aae79c.jpg", alt: "Pavilion" },
-  { src: "https://cdn.21st.dev/assets/mirror/d6/d6fdc6667dca3237659ff8d3b71bdf2fd9d8eb705098e54bf84edb2aa4d7854b.jpg", alt: "Mansion" },
-  { src: "https://cdn.21st.dev/assets/mirror/ef/efc2962ee9f3e9dc43ffbc5398e06e554ca8f08d7eef93e5b6589dc7aa5e5aee.jpg", alt: "Interior" },
-  { src: "https://cdn.21st.dev/assets/mirror/b1/b1ff84a0e2287cc671952a2d44ecfa693a2fc16085ba564f275ab1c28db645db.jpg", alt: "Courtyard" },
-  { src: "https://cdn.21st.dev/assets/mirror/44/447a16d360600da40bac95afbf1210dfec0719114b797697ce877e26bca54ceb.jpg", alt: "Facade" },
-  { src: "https://cdn.21st.dev/assets/mirror/48/48db070b82ddcf8b658c59af85c75da59a27c6e58a5f00516c5f04e2bb56bfcc.jpg", alt: "Loft" },
-  { src: "https://cdn.21st.dev/assets/mirror/03/034fafd261aa494f27831b60b82214ed41742abde84ff88545b7f0d4537a1688.jpg", alt: "Concrete" },
-];
-
 export function PerspectiveGallery({
   title = "The colours of a wedding",
   description = "Emotions framed in Photographs",
-  items = defaults,
+  items = weddingPhotos,
   className,
 }: {
   title?: string;
