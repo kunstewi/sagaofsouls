@@ -1,3 +1,4 @@
+import Services from "./components/sections/services";
 import CoupleSearch from "./components/ui/CoupleSearch";
 import { PerspectiveGallery } from "./components/sections/PerspectiveGallery";
 import YouTubePlayer from "./components/sections/YouTubePlayer";
@@ -14,6 +15,7 @@ export default function Home() {
       </div>
       <YouTubePlayer videoId="jfK1-BOtBXk" />
       <PerspectiveGallery />
+      <Services />
     </main>
   );
 }
