@@ -19,7 +19,7 @@ type Player = {
 type YouTubeAPI = {
   Player: new (element: HTMLElement, options: {
     videoId: string;
-    playerVars: { playsinline: number; origin: string };
+    playerVars: { controls: 0; playsinline: number; origin: string };
     events: {
       onReady: (event: { target: Player }) => void;
       onAutoplayBlocked: (event: { target: Player }) => void;
@@ -73,7 +73,7 @@ export default function YouTubePlayer({ videoId }: { videoId: string }) {
       // YouTube replaces its target with an iframe. Keep React's host intact.
       instance = new window.YT.Player(container.appendChild(document.createElement("div")), {
         videoId,
-        playerVars: { playsinline: 1, origin: window.location.origin },
+        playerVars: { controls: 0, playsinline: 1, origin: window.location.origin },
         events: {
           onReady: ({ target }) => {
             let muted = false;
