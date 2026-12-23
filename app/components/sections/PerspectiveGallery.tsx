@@ -64,7 +64,7 @@ export function PerspectiveGallery({
           const r = e.currentTarget.getBoundingClientRect();
           setActive(clamp(Math.round(((e.clientX - r.left) / r.width) * (items.length - 1))));
         }}
-        className="relative mt-12 h-[22rem] touch-pan-y w-full max-w-6xl sm:h-96 [perspective:1400px] [transform-style:preserve-3d]"
+        className="relative mt-12 h-96 touch-pan-y w-full max-w-7xl sm:h-[27rem] [perspective:1400px] [transform-style:preserve-3d]"
       >
         {items.map((it, i) => {
           const distance = i - active;
@@ -73,9 +73,9 @@ export function PerspectiveGallery({
           return (
             <div
               key={it.title}
-              className="absolute top-0 left-1/2 h-full w-[min(18rem,58vw)] motion-safe:transition-[transform,opacity] motion-safe:duration-500 motion-safe:ease-out"
+              className="absolute top-0 left-1/2 h-full w-[min(20.25rem,63vw)] motion-safe:transition-[transform,opacity] motion-safe:duration-500 motion-safe:ease-out"
               style={{
-                transform: `translate3d(calc(-50% + ${distance} * min(38vw, 248px)), 0, ${-depth * 110}px) rotateY(${angle}deg) scale(${1 - depth * 0.04})`,
+                transform: `translate3d(calc(-50% + ${distance} * min(41vw, 279px)), 0, ${-depth * 110}px) rotateY(${angle}deg) scale(${1 - depth * 0.04})`,
                 opacity: 1 - Math.min(depth / 3.4, 0.85),
                 zIndex: 100 - depth * 10,
               }}
