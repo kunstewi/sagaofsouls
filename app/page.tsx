@@ -4,7 +4,9 @@ import CurtainSplitHero from "./components/sections/Hero";
 export default function Home() {
   return (
     <main>
-      <CurtainSplitHero />
+      <div className="min-h-dvh">
+        <CurtainSplitHero />
+      </div>
       <YouTubePlayer videoId="jfK1-BOtBXk" />
     </main>
   );
