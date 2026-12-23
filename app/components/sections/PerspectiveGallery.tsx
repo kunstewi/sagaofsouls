@@ -7,8 +7,6 @@ import ButtonCreativeRight from "../ui/ButtonCreativeRight";
 export type GalleryItem = {
   src: string;
   alt: string;
-  title?: string;
-  subtitle?: string;
 };
 
 const defaults: GalleryItem[] = [
@@ -104,12 +102,6 @@ export function PerspectiveGallery({
                   draggable={false}
                   className="object-cover"
                 />
-                {(it.title || it.subtitle) && (
-                  <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-foreground/90 to-transparent p-5 pt-12 text-background">
-                    {it.title && <span className="block text-lg font-semibold tracking-tight">{it.title}</span>}
-                    {it.subtitle && <span className="block text-xs text-background/75">{it.subtitle}</span>}
-                  </span>
-                )}
               </button>
             </div>
           );
