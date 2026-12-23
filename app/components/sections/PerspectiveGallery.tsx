@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import ButtonCreativeRight from "../ui/ButtonCreativeRight";
 
 
 export type GalleryItem = { title: string; subtitle: string; hue: number };
@@ -101,14 +102,19 @@ export function PerspectiveGallery({
         })}
       </div>
 
-      <div className="mt-10 flex items-center gap-4">
-        <button type="button" aria-label="Previous" onClick={() => setActive((a) => clamp(a - 1))} disabled={active === 0} className={arrowClass}>
-          <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
-        </button>
-        <p className="w-16 text-center text-sm tabular-nums text-secondary" aria-live="polite">{active + 1} / {items.length}</p>
-        <button type="button" aria-label="Next" onClick={() => setActive((a) => clamp(a + 1))} disabled={active === items.length - 1} className={arrowClass}>
-          <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
-        </button>
+      <div className="mt-10 flex w-full flex-wrap items-center justify-center gap-4 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-6">
+        <div className="flex items-center gap-2 sm:col-start-2 sm:gap-4">
+          <button type="button" aria-label="Previous" onClick={() => setActive((a) => clamp(a - 1))} disabled={active === 0} className={arrowClass}>
+            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+          </button>
+          <p className="w-16 text-center text-sm tabular-nums text-secondary" aria-live="polite">{active + 1} / {items.length}</p>
+          <button type="button" aria-label="Next" onClick={() => setActive((a) => clamp(a + 1))} disabled={active === items.length - 1} className={arrowClass}>
+            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </button>
+        </div>
+        <div className="justify-self-start">
+          <ButtonCreativeRight href="/photos">Explore More Photos</ButtonCreativeRight>
+        </div>
       </div>
     </section>
   );
