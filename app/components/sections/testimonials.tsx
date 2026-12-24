@@ -1,8 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { Pause, Play } from "lucide-react";
-import { useState } from "react";
 import { testimonials } from "../../data/testimonials";
 
 const middle = Math.floor(testimonials.length / 2);
@@ -26,15 +22,12 @@ function ReviewCard({ profile, name, username, body }: (typeof testimonials)[num
 }
 
 export default function Testimonials() {
-  const [paused, setPaused] = useState(false);
-  const Control = paused ? Play : Pause;
-
   return (
-    <section id="testimonials" aria-labelledby="testimonials-title" className="mx-auto max-w-7xl pb-19 motion-reduce:pb-36">
+    <section id="testimonials" aria-labelledby="testimonials-title" className="mx-auto max-w-7xl pb-36">
       <h2 id="testimonials-title" className="mb-12 text-center text-4xl font-semibold tracking-tight sm:text-6xl">
         Client <span className="text-primary">testimonials</span>
       </h2>
-      <div className="relative grid gap-4 overflow-hidden" data-paused={paused}>
+      <div className="relative grid gap-4 overflow-hidden">
         {rows.map((reviews, row) => (
           <div key={row} className="review-row flex" dir="ltr">
             {[0, 1, 2].map(copy => (
@@ -47,11 +40,6 @@ export default function Testimonials() {
         <div className="pointer-events-none absolute inset-y-0 left-0 w-1/12 bg-linear-to-r from-background sm:w-1/4 motion-reduce:hidden" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-1/12 bg-linear-to-l from-background sm:w-1/4 motion-reduce:hidden" />
       </div>
-      <button type="button" aria-label={paused ? "Resume testimonials" : "Pause testimonials"}
-        onClick={() => setPaused(value => !value)}
-        className="mx-auto mt-6 grid size-11 cursor-pointer place-items-center rounded-full border border-border bg-surface text-primary transition-colors hover:bg-primary hover:text-background motion-reduce:hidden">
-        <Control size={16} />
-      </button>
     </section>
   );
 }
