@@ -1,3 +1,4 @@
+import CTASection from "./components/sections/CTASection";
 import Testimonials from "./components/sections/testimonials";
 import Services from "./components/sections/services";
 import CoupleSearch from "./components/ui/CoupleSearch";
@@ -18,6 +19,7 @@ export default function Home() {
       <PerspectiveGallery />
       <Services />
       <Testimonials />
+      <CTASection />
     </main>
   );
 }
