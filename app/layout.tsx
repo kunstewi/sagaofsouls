@@ -1,3 +1,4 @@
+import Footer from "./components/layout/Footer";
 import Navbar from "./components/layout/Navbar";
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         {children}
+        <Footer />
         <Navbar />
       </body>
     </html>
