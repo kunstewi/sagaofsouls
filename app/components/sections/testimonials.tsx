@@ -30,7 +30,7 @@ export default function Testimonials() {
   const Control = paused ? Play : Pause;
 
   return (
-    <section id="testimonials" aria-labelledby="testimonials-title" className="mx-auto max-w-7xl pb-36">
+    <section id="testimonials" aria-labelledby="testimonials-title" className="mx-auto max-w-7xl pb-19 motion-reduce:pb-36">
       <h2 id="testimonials-title" className="mb-12 text-center text-4xl font-semibold tracking-tight sm:text-6xl">
         Client <span className="text-primary">testimonials</span>
       </h2>
