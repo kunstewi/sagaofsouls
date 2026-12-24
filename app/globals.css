@@ -56,8 +56,7 @@ body {
   animation-direction: reverse;
 }
 
-.review-row:hover .review-group,
-[data-paused="true"] .review-group {
+.review-row:hover .review-group {
   animation-play-state: paused;
 }
 
