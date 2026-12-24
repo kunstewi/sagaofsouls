@@ -3,7 +3,6 @@
 import * as React from "react"
 
 import Link from "next/link"
-import ButtonCreativeRight from "../ui/ButtonCreativeRight"
 import { Plus } from "lucide-react"
 
 // #region slap
@@ -342,7 +341,6 @@ const CSS =
   ".ssf-ring{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px solid var(--ssf-cream);opacity:0;pointer-events:none}" +
   // credits
   ".ssf-credits{position:absolute;z-index:6;right:clamp(10px,1.2cqw,16px);bottom:clamp(10px,1.2cqw,16px)}" +
-  ".ssf-quote a{border-color:var(--ssf-cream)}" +
   ".ssf-pill{display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:var(--ssf-cream);color:var(--primary);font-size:14px;font-weight:600;box-shadow:0 2px 10px #0002;transition:background .25s,color .25s}" +
   ".ssf-pill:hover,.ssf-pill[aria-expanded=true]{background:var(--primary-dark);color:var(--ssf-cream);box-shadow:inset 0 0 0 1px currentColor}" +
   ".ssf-pill svg{transition:transform .3s}.ssf-pill[aria-expanded=true] svg{transform:rotate(45deg)}" +
@@ -361,11 +359,11 @@ const CSS =
   ".ssf-stage-in{transform:translateY(calc((1 - var(--ssf-sp,1)) * 18%))}" +
   ".ssf-st{transform:translate(calc(var(--ssf-px,0) * var(--d) * 9px),calc(var(--ssf-py,0) * var(--d) * 6px));transition:transform .7s cubic-bezier(.2,.8,.2,1)}" +
   ".ssf-st.is-drag{transition:none}" +
-  ".ssf:not(.is-in) .ssf-tag,.ssf:not(.is-in) .ssf-line>*,.ssf:not(.is-in) .ssf-quote,.ssf:not(.is-in) .ssf-note,.ssf:not(.is-in) .ssf-soc,.ssf:not(.is-in) .ssf-pill{opacity:0}" +
+  ".ssf:not(.is-in) .ssf-tag,.ssf:not(.is-in) .ssf-line>*,.ssf:not(.is-in) .ssf-note,.ssf:not(.is-in) .ssf-soc,.ssf:not(.is-in) .ssf-pill{opacity:0}" +
   ".ssf.is-in .ssf-panel{animation:ssf-grow 1.1s cubic-bezier(.7,0,.2,1) both}" +
   ".ssf.is-in .ssf-tag{animation:ssf-pop .7s cubic-bezier(.2,1.7,.3,1) both;animation-delay:calc(.45s + var(--c) * .1s)}" +
   ".ssf.is-in .ssf-line>*{animation:ssf-rise .8s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(.55s + var(--c) * .1s + var(--i) * .07s)}" +
-  ".ssf.is-in .ssf-quote,.ssf.is-in .ssf-note{animation:ssf-fade .7s ease both;animation-delay:calc(.85s + var(--c) * .1s)}" +
+  ".ssf.is-in .ssf-note{animation:ssf-fade .7s ease both;animation-delay:calc(.85s + var(--c) * .1s)}" +
   ".ssf.is-in .ssf-soc{animation:ssf-pop .6s cubic-bezier(.2,1.7,.3,1) both;animation-delay:calc(1s + var(--i) * .08s)}" +
   ".ssf.is-in .ssf-pill{animation:ssf-pop .6s cubic-bezier(.2,1.7,.3,1) both;animation-delay:var(--end)}" +
   ".ssf .ssf-wm path{stroke-dasharray:var(--l,3000px) calc(var(--l,3000px) + 8px);stroke-dashoffset:calc(var(--l,3000px) + 4px)}" +
@@ -880,12 +878,15 @@ export default function StickerSlapFooter({
               </button>
             </li>
           )}
+          <li className="ssf-line" style={{ "--i": email ? 1 : 0 } as React.CSSProperties}>
+            <Link href="/faq">FAQs</Link>
+          </li>
+          {chatHref && chatLabel && (
+            <li className="ssf-line" style={{ "--i": email ? 2 : 1 } as React.CSSProperties}>
+              <Link {...linkProps(chatHref)}>{chatLabel}</Link>
+            </li>
+          )}
         </ul>
-        {chatHref && chatLabel && (
-          <div className="ssf-quote">
-            <ButtonCreativeRight href={chatHref}>{chatLabel}</ButtonCreativeRight>
-          </div>
-        )}
         {note && <p className="ssf-note">{note}</p>}
         {socials.length > 0 && (
           <ul className="ssf-socials">
