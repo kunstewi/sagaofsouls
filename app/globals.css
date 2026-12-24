@@ -73,3 +73,10 @@ body {
     display: none;
   }
 }
+
+@keyframes faq-rise {
+  from { opacity: 0; transform: translateY(10px); }
+}
+@keyframes faq-bob {
+  50% { transform: translateY(-6px) rotate(-3deg); }
+}
