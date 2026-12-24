@@ -43,3 +43,34 @@ body {
 :where(h1, h2, h3, h4, h5, h6) {
   font-family: var(--font-heading);
 }
+
+@keyframes testimonial-scroll {
+  to { transform: translateX(-100%); }
+}
+
+.review-group {
+  animation: testimonial-scroll 20s linear infinite;
+}
+
+.review-row:nth-child(2) .review-group {
+  animation-direction: reverse;
+}
+
+.review-row:hover .review-group,
+[data-paused="true"] .review-group {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-group {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline: 1rem;
+  }
+
+  .review-group[aria-hidden="true"] {
+    display: none;
+  }
+}

@@ -37,7 +37,7 @@ export default function StackingCards({ children }: { children: ReactNode }) {
   const cards = Children.toArray(children);
 
   return (
-    <div ref={target} className="grid gap-8 motion-safe:[@media(min-height:42rem)]:gap-[18svh] motion-safe:[@media(min-height:42rem)]:pb-[22svh]">
+    <div ref={target} className="grid gap-8 motion-safe:[@media(min-height:42rem)]:gap-[18svh]">
       {cards.map((card, index) => (
         <StackingCardItem key={index} index={index} count={cards.length} progress={scrollYProgress}>
           {card}
