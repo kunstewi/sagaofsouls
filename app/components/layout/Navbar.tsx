@@ -24,6 +24,10 @@ const items = [
     <circle cx="9" cy="8" r="4" />
     <path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 4a4 4 0 0 1 0 8m2 3a5 5 0 0 1 4 5v1" />
   </> },
+  { label: "FAQs", href: "/faq", icon: <>
+    <path d="M20 15a3 3 0 0 1-3 3H9l-5 4V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3Z" />
+    <path d="M10 8a2 2 0 1 1 3 1.73c-.7.4-1 .77-1 1.77M12 14.5h.01" />
+  </> },
   { label: "Contact", href: "/contact", icon: <path d="M5 3h3l2 5-3 3q2 4 6 6l3-3 5 2v3q0 3-4 2C10 20 4 14 3 7Q2 3 5 3Z" /> },
 ];
 
@@ -53,7 +57,7 @@ function DockItem({ item, mouseX, active }: DockItemProps) {
     >
       <motion.span
         style={{ width: size, height: size }}
-        className="flex max-w-[12vw] max-h-[12vw] items-center justify-center rounded-full border border-border bg-background text-secondary transition-colors group-hover:border-primary/40 group-hover:bg-surface group-hover:text-primary group-aria-[current=page]:border-primary group-aria-[current=page]:bg-primary group-aria-[current=page]:text-background min-[400px]:max-h-none min-[400px]:max-w-none"
+        className="flex max-w-[11vw] max-h-[11vw] items-center justify-center rounded-full border border-border bg-background text-secondary transition-colors group-hover:border-primary/40 group-hover:bg-surface group-hover:text-primary group-aria-[current=page]:border-primary group-aria-[current=page]:bg-primary group-aria-[current=page]:text-background min-[440px]:max-h-none min-[440px]:max-w-none"
       >
         <svg aria-hidden="true" className="size-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           {item.icon}
@@ -77,7 +81,7 @@ export default function Navbar() {
       aria-label="Main"
       onPointerMove={event => mouseX.set(!reduce && event.pointerType === "mouse" ? event.clientX : Infinity)}
       onPointerLeave={() => mouseX.set(Infinity)}
-      className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 mx-auto flex h-14 w-fit items-end gap-1 rounded-full border border-border bg-surface/90 p-2 shadow-[0_0_10px_3px] shadow-primary/5 backdrop-blur-3xl min-[400px]:gap-2"
+      className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 mx-auto flex h-14 w-fit items-end gap-1 rounded-full border border-border bg-surface/90 p-2 shadow-[0_0_10px_3px] shadow-primary/5 backdrop-blur-3xl min-[440px]:gap-2"
     >
       {items.map(item => (
         <Fragment key={item.href}>
