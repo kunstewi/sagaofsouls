@@ -186,8 +186,6 @@ export type Credit = { role: string; name: string; href?: string }
 export interface StickerSlapFooterProps {
   /** The giant script wordmark. Letters a–z, `!` and `.`; anything else is a space. */
   wordmark?: string
-  /** Where the small wordmark in the top bar points. */
-  homeHref?: string
   chatHref?: string
   chatLabel?: string
   workLabel?: string
@@ -296,10 +294,6 @@ const CSS =
   ".ssf :focus-visible{outline:2.5px solid var(--ssf-accent);outline-offset:3px;border-radius:6px}" +
   ".ssf-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}" +
   // top bar
-  ".ssf-top{position:relative;z-index:2;display:grid;place-items:center;padding:clamp(14px,2cqw,26px) clamp(10px,1.6cqw,22px) clamp(24px,5cqw,80px)}" +
-  ".ssf-logo{display:block;color:var(--primary)}" +
-  ".ssf-logo svg{height:clamp(24px,2.5cqw,34px);width:auto}" +
-  ".ssf-logo path{fill:none;stroke:currentColor;stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round}" +
   // panel
   ".ssf-panel{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;overflow:hidden;overflow:clip;border-radius:clamp(14px,1.8cqw,24px);background:var(--ssf-panel);color:var(--ssf-cream);transform-origin:50% 100%}" +
   ".ssf-cols{position:relative;z-index:2;display:grid;grid-template-columns:repeat(var(--ssf-n,3),minmax(0,1fr));gap:clamp(22px,3cqw,44px) clamp(16px,2.4cqw,36px);padding:clamp(26px,5.4cqw,72px) clamp(18px,1.8cqw,26px) clamp(20px,3cqw,40px)}" +
@@ -358,7 +352,7 @@ const CSS =
   ".ssf-pop li+li{border-top:1.5px dashed color-mix(in oklab,var(--ssf-ink) 22%,transparent)}" +
   ".ssf-pop b{font-size:11px;font-weight:600;opacity:.6;letter-spacing:.02em}" +
   ".ssf-pop strong{font-weight:800;letter-spacing:-.01em}" +
-  "@container (max-width: 760px){.ssf-cols{grid-template-columns:minmax(0,1fr)}.ssf-top{padding-bottom:24px}.ssf-stage{width:min(100%,calc(var(--ssf-wmh) * var(--ssf-ar)));max-width:none;margin-left:0}.ssf-credits{position:relative;align-self:flex-end;right:auto;bottom:auto;margin:12px}}" +
+  "@container (max-width: 760px){.ssf-cols{grid-template-columns:minmax(0,1fr)}.ssf-stage{width:min(100%,calc(var(--ssf-wmh) * var(--ssf-ar)));max-width:none;margin-left:0}.ssf-credits{position:relative;align-self:flex-end;right:auto;bottom:auto;margin:12px}}" +
   "@keyframes ssf-rewrite{0%{stroke-dashoffset:var(--l,120px)}100%{stroke-dashoffset:0}}" +
   "@keyframes ssf-popin{from{opacity:0;transform:translateY(10px) scale(.7) rotate(4deg)}}" +
   // the storyboard: everything above is the finished state; motion only adds the way in
@@ -367,8 +361,7 @@ const CSS =
   ".ssf-stage-in{transform:translateY(calc((1 - var(--ssf-sp,1)) * 18%))}" +
   ".ssf-st{transform:translate(calc(var(--ssf-px,0) * var(--d) * 9px),calc(var(--ssf-py,0) * var(--d) * 6px));transition:transform .7s cubic-bezier(.2,.8,.2,1)}" +
   ".ssf-st.is-drag{transition:none}" +
-  ".ssf:not(.is-in) .ssf-top>*,.ssf:not(.is-in) .ssf-tag,.ssf:not(.is-in) .ssf-line>*,.ssf:not(.is-in) .ssf-quote,.ssf:not(.is-in) .ssf-note,.ssf:not(.is-in) .ssf-soc,.ssf:not(.is-in) .ssf-pill{opacity:0}" +
-  ".ssf.is-in .ssf-top>*{animation:ssf-fall .8s cubic-bezier(.2,1.3,.3,1) both}" +
+  ".ssf:not(.is-in) .ssf-tag,.ssf:not(.is-in) .ssf-line>*,.ssf:not(.is-in) .ssf-quote,.ssf:not(.is-in) .ssf-note,.ssf:not(.is-in) .ssf-soc,.ssf:not(.is-in) .ssf-pill{opacity:0}" +
   ".ssf.is-in .ssf-panel{animation:ssf-grow 1.1s cubic-bezier(.7,0,.2,1) both}" +
   ".ssf.is-in .ssf-tag{animation:ssf-pop .7s cubic-bezier(.2,1.7,.3,1) both;animation-delay:calc(.45s + var(--c) * .1s)}" +
   ".ssf.is-in .ssf-line>*{animation:ssf-rise .8s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(.55s + var(--c) * .1s + var(--i) * .07s)}" +
@@ -381,12 +374,9 @@ const CSS =
   ".ssf:not(.is-in) .ssf-st-slap{opacity:0}" +
   ".ssf.is-in .ssf-st-slap{animation:ssf-slap .62s var(--at) cubic-bezier(.3,1.5,.4,1) both}" +
   ".ssf.is-in .ssf-ring{animation:ssf-ring .7s var(--at) cubic-bezier(.2,.8,.2,1) both}" +
-  ".ssf-logo:hover path{animation:ssf-rewrite 1.1s cubic-bezier(.55,.1,.35,1)}" +
-  ".ssf-logo path{stroke-dasharray:var(--l,3000px) calc(var(--l,3000px) + 8px)}" +
   ".ssf-st-btn:active .ssf-st-lift{transform:translateY(-6%) scale(1.1)}" +
   "}" +
   "@keyframes ssf-write{0%{stroke-dashoffset:calc(var(--l,3000px) + 4px);visibility:visible}100%{stroke-dashoffset:0;visibility:visible}}" +
-  "@keyframes ssf-fall{from{opacity:0;transform:translateY(-14px) rotate(-6deg)}}" +
   "@keyframes ssf-grow{0%{clip-path:inset(30% 12% 0 12% round 80px);transform:translateY(40px)}100%{clip-path:inset(0 0 0 0 round 0);transform:none}}" +
   "@keyframes ssf-pop{0%{opacity:0;transform:scale(.4) rotate(-12deg)}100%{opacity:1;transform:none}}" +
   "@keyframes ssf-rise{from{opacity:1;transform:translateY(110%)}to{opacity:1;transform:none}}" +
@@ -581,7 +571,6 @@ function FooterHeading({ children }: { children: string }) {
 
 export default function StickerSlapFooter({
   wordmark = "saga of souls",
-  homeHref = "/",
   chatHref = "/contact",
   chatLabel = "Get a Quote",
   workLabel = "Our Work",
@@ -619,14 +608,12 @@ export default function StickerSlapFooter({
   const drag = React.useRef<{ i: number; id: number; sx: number; sy: number; px: number; py: number; lx: number; t: number; tilt: number; w: number; h: number; went: boolean } | null>(null)
 
   const word = React.useMemo(() => layoutScript(wordmark), [wordmark])
-  const small = word
   const pad = STROKE / 2 + 0.6
   const vbX = -1.4 - pad
   const vbY = word.top - pad
   const vbW = Math.max(word.width, 1) + 2.8 + pad * 2 - word.top * SLANT
   const vbH = word.bottom + pad - vbY
   const cutH = CUT - vbY
-  const smallVb = [-pad - 1, small.top - pad, Math.max(small.width, 1) + pad * 2 + 2 - small.top * SLANT, -small.top + pad * 2 + 1].map(round).join(" ")
 
   const spots = React.useMemo(() => stickerSpots(word, stickers.length, 3), [word, stickers.length])
   const drawDur = clamp(0.7 + word.width / 45, 1.1, 2.6)
@@ -928,14 +915,6 @@ export default function StickerSlapFooter({
       onPointerLeave={onLeave}
     >
       <style>{CSS}</style>
-
-      <div className="ssf-top">
-        <Link className="ssf-logo" {...linkProps(homeHref)} aria-label={wordmark + ", home"}>
-          <svg viewBox={smallVb} aria-hidden="true" focusable="false">
-            <path d={small.main + small.extra.join("")} data-draw="" transform="skewX(-9)" />
-          </svg>
-        </Link>
-      </div>
 
       <div className="ssf-panel">
         {cols.length > 0 && (
