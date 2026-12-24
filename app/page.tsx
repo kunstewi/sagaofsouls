@@ -1,3 +1,4 @@
+import Testimonials from "./components/sections/testimonials";
 import Services from "./components/sections/services";
 import CoupleSearch from "./components/ui/CoupleSearch";
 import { PerspectiveGallery } from "./components/sections/PerspectiveGallery";
@@ -16,6 +17,7 @@ export default function Home() {
       <YouTubePlayer videoId="jfK1-BOtBXk" />
       <PerspectiveGallery />
       <Services />
+      <Testimonials />
     </main>
   );
 }
