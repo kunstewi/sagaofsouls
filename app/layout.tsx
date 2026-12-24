@@ -16,8 +16,8 @@ const body = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Saga of Souls | Architectural Symmetry",
-  description: "An architectural study of concrete, natural light, and symmetry.",
+  title: "Saga of Souls | Wedding Photography",
+  description: "Capturing the essence of love and commitment through timeless wedding photography. Explore our portfolio and let us tell your unique story.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
