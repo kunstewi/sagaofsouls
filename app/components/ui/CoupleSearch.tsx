@@ -42,11 +42,11 @@ export default function CoupleSearch({ weddings = [] }: { weddings?: Wedding[] }
         aria-haspopup="dialog"
         aria-keyshortcuts="Meta+k Control+k"
         onClick={() => dialog.current?.showModal()}
-        className="flex h-11 w-full cursor-pointer items-center gap-3 rounded-full border border-border bg-background px-5 text-sm text-secondary shadow-sm shadow-primary/10 transition-colors hover:border-primary/50 focus-visible:outline-2 focus-visible:outline-primary"
+        className="flex h-11 w-full cursor-pointer items-center gap-3 rounded-full glass-surface px-5 text-sm text-secondary transition-colors hover:border-primary/50 focus-visible:outline-2 focus-visible:outline-primary"
       >
         <Search size={17} className="text-primary" aria-hidden />
         Search by couple name
-        <kbd aria-hidden className="ml-auto hidden rounded-md border border-border bg-surface px-2 py-0.5 font-sans text-xs sm:block">⌘ K</kbd>
+        <kbd aria-hidden className="ml-auto hidden rounded-md border border-white/70 bg-background/60 px-2 py-0.5 font-sans text-xs sm:block">⌘ K</kbd>
       </button>
       <dialog
         ref={dialog}
@@ -55,7 +55,7 @@ export default function CoupleSearch({ weddings = [] }: { weddings?: Wedding[] }
         onClick={event => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
-        className="fixed inset-x-0 top-[12dvh] mx-auto w-[min(32rem,92vw)] rounded-2xl border border-border bg-background text-foreground shadow-2xl backdrop:bg-foreground/40 backdrop:backdrop-blur-sm"
+        className="fixed inset-x-0 top-[12dvh] mx-auto w-[min(32rem,92vw)] rounded-2xl glass-surface supports-backdrop-filter:bg-surface/85 text-foreground shadow-2xl backdrop:bg-foreground/40 backdrop:backdrop-blur-sm"
       >
         <Command label="Search by couple name" shouldFilter={false}>
           <div className="flex items-center gap-3 border-b border-border pl-5 pr-2">

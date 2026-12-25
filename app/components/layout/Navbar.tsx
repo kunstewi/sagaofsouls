@@ -84,7 +84,7 @@ export default function Navbar() {
       aria-label="Main"
       onPointerMove={event => mouseX.set(!reduce && event.pointerType === "mouse" ? event.clientX : Infinity)}
       onPointerLeave={() => mouseX.set(Infinity)}
-      className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 mx-auto flex h-14 w-fit items-center min-[480px]:items-end gap-1 rounded-full border border-white/70 bg-surface/90 supports-backdrop-filter:bg-surface/45 bg-linear-to-br from-white/45 via-white/10 to-transparent p-2 shadow-[inset_0_1px_1px_#ffffffcc,inset_0_-1px_2px_#49382f1a,0_6px_24px_#200e0026] backdrop-blur-xl backdrop-saturate-150 min-[480px]:gap-2"
+      className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 mx-auto flex h-14 w-fit items-center min-[480px]:items-end gap-1 rounded-full glass-surface p-2 min-[480px]:gap-2"
     >
       {items.map(item => (
         <Fragment key={item.href}>
