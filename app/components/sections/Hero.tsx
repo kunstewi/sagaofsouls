@@ -105,7 +105,7 @@ export default function CurtainSplitHero() {
         </h1>
         <motion.div style={{ scaleX: opacity }} className="my-[2cqh] h-px w-20 bg-primary" />
         <p className="max-w-[36ch] text-sm leading-relaxed text-secondary sm:text-base lg:text-lg">
-          We capture emotions in its purests form. 
+          Your moments are precious. We at Saga of Souls capture them with profound care so you could cherish those memories forever.
         </p>
         <div inert={!open} className="mt-[2.5cqh] flex flex-col items-center gap-2 sm:flex-row sm:gap-4 text-base lg:[&>a]:h-12 lg:[&>a]:w-36">
           <ButtonCreativeTop href="/faq">FAQs</ButtonCreativeTop>
