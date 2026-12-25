@@ -60,7 +60,7 @@ function DockItem({ item, mouseX, active }: DockItemProps) {
     >
       <motion.span
         style={{ width: size, height: size }}
-        className="flex max-w-[calc(12.5vw_-_9px)] max-h-[calc(12.5vw_-_9px)] items-center justify-center rounded-full border border-border bg-background text-secondary transition-colors group-hover:border-primary/40 group-hover:bg-surface group-hover:text-primary group-aria-[current=page]:border-primary group-aria-[current=page]:bg-primary group-aria-[current=page]:text-background min-[480px]:max-h-none min-[480px]:max-w-none"
+        className="flex max-w-[calc(12.5vw_-_9px)] max-h-[calc(12.5vw_-_9px)] items-center justify-center rounded-full border border-white/70 bg-background/60 shadow-[inset_0_1px_1px_#ffffff80,0_1px_3px_#200e001a] text-secondary transition-colors group-hover:border-primary/40 group-hover:bg-surface group-hover:text-primary group-aria-[current=page]:border-primary group-aria-[current=page]:bg-primary group-aria-[current=page]:text-background min-[480px]:max-h-none min-[480px]:max-w-none"
       >
         <svg aria-hidden="true" className="size-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           {item.icon}
@@ -84,7 +84,7 @@ export default function Navbar() {
       aria-label="Main"
       onPointerMove={event => mouseX.set(!reduce && event.pointerType === "mouse" ? event.clientX : Infinity)}
       onPointerLeave={() => mouseX.set(Infinity)}
-      className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 mx-auto flex h-14 w-fit items-center min-[480px]:items-end gap-1 rounded-full border border-border bg-surface/90 p-2 shadow-[0_0_10px_3px] shadow-primary/5 backdrop-blur-3xl min-[480px]:gap-2"
+      className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 mx-auto flex h-14 w-fit items-center min-[480px]:items-end gap-1 rounded-full border border-white/70 bg-surface/90 supports-backdrop-filter:bg-surface/45 bg-linear-to-br from-white/45 via-white/10 to-transparent p-2 shadow-[inset_0_1px_1px_#ffffffcc,inset_0_-1px_2px_#49382f1a,0_6px_24px_#200e0026] backdrop-blur-xl backdrop-saturate-150 min-[480px]:gap-2"
     >
       {items.map(item => (
         <Fragment key={item.href}>
