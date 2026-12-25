@@ -74,55 +74,61 @@ const teamData: team = [
 const Team = () => {
   return (
     <section>
-      <div className="lg:py-20 sm:py-16 py-8">
+      <div className="pb-8 sm:pb-16 lg:pb-20">
         <div className="flex flex-col items-center justify-center gap-8 md:gap-16">
-          <motion.div
+          <div className="flex min-h-svh w-full flex-col items-center justify-center gap-[3svh] pt-[4svh] pb-[calc(5.5rem+env(safe-area-inset-bottom))] [--title-size:clamp(2rem,6svh,3.75rem)]">
+            <motion.h1
+              initial={{ y: -40, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{
+                duration: 0.8,
+                ease: [0.21, 0.47, 0.32, 0.98],
+              }}
+              className="text-center text-[length:var(--title-size)] leading-none font-medium"
+            >
+              Meet our <em className="text-primary">Team</em>
+            </motion.h1>
+            <div className="w-full px-5 sm:px-[max(20px,3vw)]">
+              <svg aria-hidden="true" width="0" height="0" className="absolute">
+                <defs>
+                  <clipPath id="team-photo" clipPathUnits="objectBoundingBox">
+                    <path d="
+                      M .06 0 H .94 Q 1 0 1 .09
+                      V .25 Q 1 .32 .965 .333 Q 1 .346 1 .416
+                      V .584 Q 1 .654 .965 .667 Q 1 .68 1 .75
+                      V .91 Q 1 1 .94 1 H .06 Q 0 1 0 .91
+                      V .75 Q 0 .68 .035 .667 Q 0 .654 0 .584
+                      V .416 Q 0 .346 .035 .333 Q 0 .32 0 .25
+                      V .09 Q 0 0 .06 0 Z"
+                    />
+                  </clipPath>
+                </defs>
+              </svg>
+              <div
+                className="relative mx-auto aspect-video w-full max-w-[min(96rem,150svh,calc((93svh_-_var(--title-size)_-_5.5rem_-_env(safe-area-inset-bottom))*16/9))]"
+                style={{ clipPath: "url(#team-photo)" }}
+              >
+                <Image
+                  src="/team.jpeg"
+                  alt="Group gathered around a vintage car at an outdoor wedding"
+                  fill
+                  preload
+                  sizes="(min-width: 1640px) 1536px, 94vw"
+                  className="object-cover object-[50%_70%] transition-[filter] duration-300 hover:grayscale"
+                />
+              </div>
+            </div>
+          </div>
+          <motion.h2
             initial={{ y: -40, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
-            transition={{
-              duration: 0.8,
-              ease: [0.21, 0.47, 0.32, 0.98],
-            }}
-            className="max-w-xl px-4 mx-auto flex flex-col items-center justify-center text-center gap-4"
+            transition={{ duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] }}
+            className="max-w-xl px-4 text-center text-3xl font-medium md:text-5xl"
           >
-            <span className="rounded-full border border-border bg-background px-3 py-1 text-sm text-primary">
-              Team
-            </span>
-            <h1 className="text-3xl md:text-5xl font-medium text-foreground">
-              Meet the creative minds behind <em className="text-primary">Saga of Souls</em>
-            </h1>
-          </motion.div>
-          <div className="w-full px-5 sm:px-[max(20px,3vw)]">
-            <svg aria-hidden="true" width="0" height="0" className="absolute">
-              <defs>
-                <clipPath id="team-photo" clipPathUnits="objectBoundingBox">
-                  <path d="
-                    M .06 0 H .94 Q 1 0 1 .09
-                    V .25 Q 1 .32 .965 .333 Q 1 .346 1 .416
-                    V .584 Q 1 .654 .965 .667 Q 1 .68 1 .75
-                    V .91 Q 1 1 .94 1 H .06 Q 0 1 0 .91
-                    V .75 Q 0 .68 .035 .667 Q 0 .654 0 .584
-                    V .416 Q 0 .346 .035 .333 Q 0 .32 0 .25
-                    V .09 Q 0 0 .06 0 Z"
-                  />
-                </clipPath>
-              </defs>
-            </svg>
-            <div
-              className="relative mx-auto aspect-video w-full max-w-[min(96rem,150svh)]"
-              style={{ clipPath: "url(#team-photo)" }}
-            >
-              <Image
-                src="/team.jpeg"
-                alt="Group gathered around a vintage car at an outdoor wedding"
-                fill
-                preload
-                sizes="(min-width: 1640px) 1536px, 94vw"
-                className="object-cover object-[50%_70%] transition-[filter] duration-300 hover:grayscale"
-              />
-            </div>
-          </div>
+            Meet the creative minds behind <em className="text-primary">Saga of Souls</em>
+          </motion.h2>
           <div className="grid w-full max-w-7xl px-4 sm:px-6 lg:px-16 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {teamData.map((value, index) => {
               return (
@@ -148,9 +154,9 @@ const Team = () => {
                   />
                   <div className="w-full flex flex-col gap-4 items-center justify-center">
                     <div className="flex flex-col items-center justify-center gap-2">
-                      <h2 className="text-2xl font-medium text-foreground">
+                      <h3 className="text-2xl font-medium text-foreground">
                         {value.name}
-                      </h2>
+                      </h3>
                       <p className="text-sm font-normal text-secondary">
                         {value.role}
                       </p>
