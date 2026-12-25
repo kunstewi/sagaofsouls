@@ -1,4 +1,5 @@
-export const weddingPhotos = [
+import type { Photo } from "@/app/types/photos";
+export const weddingPhotos: Photo[] = [
   // https://unsplash.com/photos/happy-indian-bride-in-red-saree-with-garlands-and-jewelry-ElUQrERZolU
   { src: "https://images.unsplash.com/photo-1779475534697-008594eecd87?auto=format&fit=crop&w=800&h=1067&q=85", alt: "Bride in a red sari with garlands and jewellery" },
   // https://unsplash.com/photos/couple-holding-hands-with-henna-and-marigold-flowers-N1KLW-J5IsY

@@ -1,9 +1,5 @@
+import type { ButtonProps } from "@/app/types/buttons";
 import Link from "next/link";
-
-type ButtonProps = {
-  href: string;
-  children: string;
-};
 
 export default function ButtonCreativeTop({ href, children }: ButtonProps) {
   return (

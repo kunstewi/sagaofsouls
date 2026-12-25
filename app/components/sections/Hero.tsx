@@ -1,22 +1,16 @@
 "use client";
 
+import type { CurtainCardProps, CurtainSplitHeroProps } from "@/app/types/hero";
 import Image from "next/image";
 import ButtonCreativeTop from "../ui/Button";
 import Blocks from "../ui/Blocks";
-import { motion, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { motion, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { useEffect, useState } from "react";
-import { weddingPhotos as IMAGES } from "../../data/weddingPhotos";
+import { logo } from "../../data/branding";
 
 const SPRING_CONFIG = { stiffness: 65, damping: 22, mass: 0.5 };
 
-type CardProps = {
-  index: number;
-  progress: MotionValue<number>;
-  pointerX: MotionValue<number>;
-  pointerY: MotionValue<number>;
-};
-
-function CurtainCard({ index, progress, pointerX, pointerY }: CardProps) {
+function CurtainCard({ photo, index, progress, pointerX, pointerY }: CurtainCardProps) {
   const side = index % 2 ? 1 : -1;
   const row = Math.floor(index / 2);
   const offset = row - 1.5;
@@ -40,13 +34,13 @@ function CurtainCard({ index, progress, pointerX, pointerY }: CardProps) {
       className="absolute w-[min(28cqw,21cqh)] md:w-[min(25cqw,24cqh)] hover:z-10"
     >
       <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-surface shadow-xl shadow-foreground/20 ring-1 ring-foreground/10 motion-safe:transition-transform motion-safe:hover:scale-110">
-        <Image src={IMAGES[index].src} alt={IMAGES[index].alt} fill unoptimized loading="eager" draggable={false} className="object-cover" />
+        <Image src={photo.src} alt={photo.alt} fill unoptimized loading="eager" draggable={false} className="object-cover" />
       </div>
     </motion.div>
   );
 }
 
-export default function CurtainSplitHero() {
+export default function CurtainSplitHero({ photos }: CurtainSplitHeroProps) {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(true);
   const progress = useSpring(0, SPRING_CONFIG);
@@ -91,8 +85,7 @@ export default function CurtainSplitHero() {
       <Blocks />
       <motion.div style={{ opacity, y }} className="flex w-[51%] flex-col items-center text-center mix-blend-multiply">
         <Image
-          src="/logo.png"
-          alt="Saga of Souls"
+          src={logo.src} alt={logo.alt}
           width={1254}
           height={1254}
           sizes="(max-width: 505px) 38vw, 192px"
@@ -112,8 +105,8 @@ export default function CurtainSplitHero() {
           <ButtonCreativeTop href="/contact">Get a Quote</ButtonCreativeTop>
         </div>
       </motion.div>
-      {IMAGES.map(({ src }, index) => (
-        <CurtainCard key={src} {...{ index, progress, pointerX, pointerY }} />
+      {photos.map((photo, index) => (
+        <CurtainCard key={photo.src} {...{ photo, index, progress, pointerX, pointerY }} />
       ))}
       <button
         type="button"

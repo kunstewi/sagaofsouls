@@ -1,4 +1,5 @@
-import { Building2, Clapperboard, Heart, Store, type LucideIcon } from "lucide-react";
+import type { ServiceEmblemProps } from "@/app/types/sections";
+import { Building2, Clapperboard, Heart, Store } from "lucide-react";
 import StackingCards from "../ui/StackingCards";
 
 const services = [
@@ -29,7 +30,7 @@ const services = [
   },
 ];
 
-function ServiceEmblem({ icon: Icon, index }: { icon: LucideIcon | null; index: number }) {
+function ServiceEmblem({ icon: Icon, index }: ServiceEmblemProps) {
   return (
     <div aria-hidden="true" className="relative grid size-32 shrink-0 place-items-center sm:size-[min(30vw,38svh)]">
       <svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor" strokeWidth=".45" className="absolute inset-0 opacity-60">

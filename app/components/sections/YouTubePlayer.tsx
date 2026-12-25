@@ -1,40 +1,11 @@
 "use client";
 
+import type { Player, YouTubePlayerProps } from "@/app/types/youtube";
+import { youtubeThumbnail, youtubeWatchUrl } from "../../data/videos";
 import { motion, useReducedMotion } from "framer-motion";
 import Script from "next/script";
 import { useEffect, useId, useRef, useState } from "react";
 import ButtonCreativeRight from "../ui/ButtonCreativeRight";
-
-type Player = {
-  mute(): void;
-  unMute(): void;
-  isMuted(): boolean;
-  getVolume(): number;
-  setVolume(volume: number): void;
-  playVideo(): void;
-  pauseVideo(): void;
-  getPlayerState(): number;
-  destroy(): void;
-};
-
-type YouTubeAPI = {
-  Player: new (element: HTMLElement, options: {
-    videoId: string;
-    playerVars: { controls: 0; playsinline: number; origin: string };
-    events: {
-      onReady: (event: { target: Player }) => void;
-      onAutoplayBlocked: (event: { target: Player }) => void;
-      onError: () => void;
-    };
-  }) => Player;
-};
-
-declare global {
-  interface Window {
-    YT?: YouTubeAPI;
-    onYouTubeIframeAPIReady?: () => void;
-  }
-}
 
 function FloralBorder() {
   const id = useId();
@@ -71,7 +42,7 @@ function FloralBorder() {
   );
 }
 
-export default function YouTubePlayer({ videoId }: { videoId: string }) {
+export default function YouTubePlayer({ videoId }: YouTubePlayerProps) {
   const frame = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -214,9 +185,9 @@ export default function YouTubePlayer({ videoId }: { videoId: string }) {
             <div className="relative aspect-video min-h-[200px] overflow-hidden rounded-2xl bg-foreground">
               <div ref={host} className="size-full [&>iframe]:size-full" />
               {(!player || failed) && (
-                <a href={`https://www.youtube.com/watch?v=${videoId}`}
+                <a href={youtubeWatchUrl(videoId)}
                   className="absolute inset-0 grid place-items-center bg-cover bg-center"
-                  style={{ backgroundImage: `url(https://i.ytimg.com/vi/${videoId}/hqdefault.jpg)` }}>
+                  style={{ backgroundImage: `url(${youtubeThumbnail(videoId)})` }}>
                   <span className="rounded-full bg-background px-5 py-3 text-sm font-semibold text-primary">
                     {failed ? "Watch on YouTube" : "▶ Play on YouTube"}
                   </span>

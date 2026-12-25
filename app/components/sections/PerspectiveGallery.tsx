@@ -1,26 +1,16 @@
 "use client";
+
+import type { PerspectiveGalleryProps } from "@/app/types/gallery";
 import Image from "next/image";
-import { weddingPhotos } from "../../data/weddingPhotos";
 import { useRef, useState } from "react";
 import ButtonCreativeRight from "../ui/ButtonCreativeRight";
-
-
-export type GalleryItem = {
-  src: string;
-  alt: string;
-};
 
 export function PerspectiveGallery({
   title = "The colours of a wedding",
   description = "Emotions framed in Photographs",
-  items = weddingPhotos,
+  items,
   className,
-}: {
-  title?: string;
-  description?: string;
-  items?: GalleryItem[];
-  className?: string;
-}) {
+}: PerspectiveGalleryProps) {
   const [active, setActive] = useState(Math.floor(items.length / 2));
   const touchStart = useRef<number | null>(null);
   const swiped = useRef(false);

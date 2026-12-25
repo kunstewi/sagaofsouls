@@ -1,5 +1,23 @@
 "use client"
 
+import type {
+  ScriptBox,
+  ScriptWord,
+  Spot,
+  StickerKind,
+  StickerSpec,
+  SocialKind,
+  Social,
+  WorkLink,
+  Credit,
+  StickerSlapFooterProps,
+  Placed,
+  ScriptTextProps,
+  StickerArt,
+  StickerSvgProps,
+  FooterHeadingProps,
+  StickerDrag,
+} from "@/app/types/footer";
 import * as React from "react"
 
 import Link from "next/link"
@@ -66,9 +84,6 @@ export const place = (d: string, dx: number, sx: number = SX): string => {
   return d.replace(/-?\d*\.?\d+/g, (n) => (k++ % 2 === 0 ? String(round(+n * sx + dx)) : n))
 }
 
-export type ScriptBox = { x0: number; x1: number; top: number }
-export type ScriptWord = { main: string; extra: string[]; width: number; top: number; bottom: number; boxes: ScriptBox[] }
-
 const extent = (d: string): number[] => {
   const n = (d.match(/-?\d*\.?\d+/g) ?? []).map(Number)
   return n.filter((_, i) => i % 2 === 1)
@@ -132,8 +147,6 @@ export const starPath = (
   return "M" + pts.join("L") + "Z"
 }
 
-export type Spot = { x: number; y: number; size: number; rotate: number; depth: number }
-
 /**
  * Where n stickers land on a word, in script units: spread evenly along it,
  * each riding the top of the letter underneath (some perched above it, some
@@ -156,71 +169,6 @@ export const stickerSpots = (word: ScriptWord, n: number, seed: number = 0): Spo
   })
 }
 // #endregion
-
-export type StickerKind = "burst" | "smiley" | "heart" | "bubble" | "daisy" | "camera" | "bolt"
-
-export type StickerSpec =
-  | StickerKind
-  | {
-      kind?: StickerKind
-      /** Your own sticker art (an <img>, an <svg>…). Replaces `kind`. */
-      node?: React.ReactNode
-      /** Accessible name, e.g. "Smiley sticker". */
-      label?: string
-      /** Text on the burst / bubble stickers. */
-      text?: string
-      /** Position in % of the wordmark box; omit to let it find a letter. */
-      x?: number
-      y?: number
-      /** Width in % of the wordmark box. */
-      size?: number
-      rotate?: number
-    }
-
-export type SocialKind = "linkedin" | "instagram" | "tiktok" | "x" | "youtube" | "dribbble"
-export type Social = { kind: SocialKind; href: string; label?: string }
-export type WorkLink = { title: string; href?: string }
-export type Credit = { role: string; name: string; href?: string }
-
-export interface StickerSlapFooterProps {
-  /** The giant script wordmark. Letters a–z, `!` and `.`; anything else is a space. */
-  wordmark?: string
-  chatHref?: string
-  chatLabel?: string
-  workLabel?: string
-  /** `[]` hides the column. */
-  workLinks?: WorkLink[]
-  studioLabel?: string
-  testimonialLabel?: string
-  testimonialHref?: string
-  contactLabel?: string
-  /** Click copies it (falls back to `mailto:`). `""` hides it. */
-  email?: string
-  copiedLabel?: string
-  /** Small print under the contact lines. `""` hides it. */
-  note?: string
-  socials?: Social[]
-  stickers?: StickerSpec[]
-  /** `[]` hides the credits pill. */
-  credits?: Credit[]
-  /** Minimum height. Any definite CSS length. */
-  height?: string
-  /** Caps the wordmark's height so short words don't get enormous. */
-  wordmarkMaxHeight?: string
-  /** The frame. */
-  paper?: string
-  /** The panel. */
-  panel?: string
-  /** Text on the frame and the tags. */
-  ink?: string
-  /** The wordmark and the panel text. Defaults to `paper`. */
-  cream?: string
-  /** The nav starburst. */
-  accent?: string
-  fontSans?: string
-  onStickerMove?: (index: number, x: number, y: number) => void
-  className?: string
-}
 
 const DEFAULT_WORK_LINKS: WorkLink[] = [
   { title: "Photographs", href: "/photos" },
@@ -392,7 +340,7 @@ const useStrokeLengths = (ref: React.RefObject<Element | null>, key: string) =>
   }, [ref, key])
 
 /** A word in the script, scaled to fit a box: for sticker captions. */
-function ScriptText({ text, cx, cy, w, color, stroke = STROKE }: { text: string; cx: number; cy: number; w: number; color: string; stroke?: number }) {
+function ScriptText({ text, cx, cy, w, color, stroke = STROKE }: ScriptTextProps) {
   const { main, extra, width, top } = React.useMemo(() => layoutScript(text), [text])
   if (!width) return null
   const s = w / (width + stroke)
@@ -413,7 +361,7 @@ const HEART = "M60 100C22 76 10 56 18 38C26 20 50 18 60 38C70 18 94 20 102 38C11
 const BUBBLE = "M24 22H96A14 14 0 0 1 110 36V70A14 14 0 0 1 96 84H56L34 102L38 84H24A14 14 0 0 1 10 70V36A14 14 0 0 1 24 22Z"
 
 /** The silhouette (die-cut in white) and the art on top, in a 120 × 120 box. */
-const stickerArt = (kind: StickerKind, text?: string): { shape: React.ReactNode; art: React.ReactNode } => {
+const stickerArt = (kind: StickerKind, text?: string): StickerArt => {
   switch (kind) {
     case "burst":
       return {
@@ -519,7 +467,7 @@ const stickerArt = (kind: StickerKind, text?: string): { shape: React.ReactNode;
   }
 }
 
-function StickerSvg({ kind, text }: { kind: StickerKind; text?: string }) {
+function StickerSvg({ kind, text }: StickerSvgProps) {
   const id = "ssf" + React.useId().replace(/[^a-zA-Z0-9]/g, "")
   const { shape, art } = stickerArt(kind, text)
   return (
@@ -555,9 +503,7 @@ const linkProps = (href?: string) => ({
   },
 })
 
-type Placed = { x: number; y: number }
-
-function FooterHeading({ children }: { children: string }) {
+function FooterHeading({ children }: FooterHeadingProps) {
   return (
     <h3 className="ssf-tag">
       {children}
@@ -604,7 +550,7 @@ export default function StickerSlapFooter({
   const [open, setOpen] = React.useState(false)
   const [moved, setMoved] = React.useState<Record<number, Placed>>({})
   const [order, setOrder] = React.useState<number[]>([])
-  const drag = React.useRef<{ i: number; id: number; sx: number; sy: number; px: number; py: number; lx: number; t: number; tilt: number; w: number; h: number; went: boolean } | null>(null)
+  const drag = React.useRef<StickerDrag | null>(null)
 
   const word = React.useMemo(() => layoutScript(wordmark), [wordmark])
   const pad = STROKE / 2 + 0.6

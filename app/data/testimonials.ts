@@ -1,3 +1,4 @@
+import type { Testimonial } from "@/app/types/testimonials";
 // Demo reviews from the supplied marquee. Replace with approved client quotes before publishing.
 const ken = {
   name: "Ken Masters",
@@ -13,7 +14,7 @@ const kira = {
   profile: "https://cdn.21st.dev/assets/mirror/2b/2bc5f22fa3400c61a2161d14e3dce5a0804badebfc1b3d9cbe844feaa3b72180.webp",
 };
 
-export const testimonials = [
+export const testimonials: Testimonial[] = [
   ken,
   kira,
   {

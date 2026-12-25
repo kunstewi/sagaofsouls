@@ -1,20 +1,15 @@
 "use client";
 
+import type { CoupleSearchProps } from "@/app/types/couples";
 import { Command } from "cmdk";
 import { ArrowUpRight, Film, Images, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-
-type Wedding = {
-  couple: string;
-  albumUrl?: string;
-  filmUrl?: string;
-};
 
 function words(value: string) {
   return value.toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(word => word && word !== "and");
 }
 
-export default function CoupleSearch({ weddings = [] }: { weddings?: Wedding[] }) {
+export default function CoupleSearch({ weddings = [] }: CoupleSearchProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   const terms = words(query);
