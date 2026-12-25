@@ -1,9 +1,12 @@
 "use client";
+
+import type { LinkedinIconProps } from "@/app/types/team";
+import { teamMembers, teamPhoto } from "../data/team";
 import Image from "next/image";
 import { Globe } from "lucide-react";
 import { motion } from "framer-motion";
 
-const LinkedinIcon = ({ size = 16 }: { size?: number }) => (
+const LinkedinIcon = ({ size = 16 }: LinkedinIconProps) => (
   <svg
     width={size}
     height={size}
@@ -17,59 +20,6 @@ const LinkedinIcon = ({ size = 16 }: { size?: number }) => (
       />
   </svg>
 );
-
-type team = {
-  name: string;
-  role: string;
-  image: string;
-  socials: {
-    website: string;
-    linkedin: string;
-  };
-}[];
-
-const teamData: team = [
-  {
-    name: "Logan Dang",
-    role: "WordPress Developer",
-    image:
-      "https://cdn.21st.dev/assets/localized/a15173e6535b3403cf75d3a251b152b66cb158540ae6fe0cef584477d25c296d.png",
-    socials: {
-      website: "",
-      linkedin: "",
-    },
-  },
-  {
-    name: "Ana Belić",
-    role: "Social Media Specialist",
-    image:
-      "https://cdn.21st.dev/assets/localized/642c6a86e5fbd3b161614c1493159ed72ba9f28fd64bbd3dac1aaf902841acbb.png",
-    socials: {
-      website: "",
-      linkedin: "",
-    },
-  },
-  {
-    name: "Brian Hanley",
-    role: "Product Designer",
-    image:
-      "https://cdn.21st.dev/assets/localized/16f617e9aa4511f685dd437418d90bcb53817ed5031cd822d60db98848ad536f.png",
-    socials: {
-      website: "",
-      linkedin: "",
-    },
-  },
-  {
-    name: "Darko Stanković",
-    role: "UI Designer",
-    image:
-      "https://cdn.21st.dev/assets/localized/90f8eb479a4a56a4da83ebf6be45a9ff73515b0af2cff481f665ea40189a8137.png",
-    socials: {
-      website: "",
-      linkedin: "",
-    },
-  },
-];
 
 const Team = () => {
   return (
@@ -114,8 +64,7 @@ const Team = () => {
                 style={{ clipPath: "url(#team-photo)" }}
               >
                 <Image
-                  src="/team.jpeg"
-                  alt="Group gathered around a vintage car at an outdoor wedding"
+                  src={teamPhoto.src} alt={teamPhoto.alt}
                   fill
                   preload
                   sizes="(min-width: 1640px) 1536px, 94vw"
@@ -134,7 +83,7 @@ const Team = () => {
             Meet the creative minds behind <em className="text-primary">Saga of Souls</em>
           </motion.h2>
           <div className="grid w-full max-w-7xl px-4 sm:px-6 lg:px-16 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {teamData.map((value, index) => {
+            {teamMembers.map((value, index) => {
               return (
                 <motion.div
                   key={value.name}

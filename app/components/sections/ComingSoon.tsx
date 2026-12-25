@@ -1,4 +1,5 @@
-export default function ComingSoon({ label }: { label: string }) {
+import type { ComingSoonProps } from "@/app/types/sections";
+export default function ComingSoon({ label }: ComingSoonProps) {
   return (
     <main className="grid min-h-svh place-content-center gap-4 pb-20 text-center">
       <h1 className="text-7xl text-primary">{label}</h1>

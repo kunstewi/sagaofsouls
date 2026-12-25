@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
+import type { DockItemProps } from "@/app/types/navigation";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useRef } from "react";
@@ -33,12 +34,6 @@ const items = [
   </> },
   { label: "Contact", href: "/contact", icon: <path d="M5 3h3l2 5-3 3q2 4 6 6l3-3 5 2v3q0 3-4 2C10 20 4 14 3 7Q2 3 5 3Z" /> },
 ];
-
-type DockItemProps = {
-  item: (typeof items)[number];
-  mouseX: MotionValue<number>;
-  active: boolean;
-};
 
 function DockItem({ item, mouseX, active }: DockItemProps) {
   const ref = useRef<HTMLAnchorElement>(null);

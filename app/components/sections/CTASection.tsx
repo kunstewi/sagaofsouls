@@ -1,5 +1,6 @@
 "use client";
 
+import type { WarpBackgroundProps } from "@/app/types/sections";
 import { useInView, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
@@ -10,7 +11,7 @@ const Dithering = lazy(async () => {
   return { default: Dithering };
 });
 
-function WarpBackground({ hovered }: { hovered: boolean }) {
+function WarpBackground({ hovered }: WarpBackgroundProps) {
   const [accent] = useState(() =>
     getComputedStyle(document.documentElement).getPropertyValue("--primary").trim()
   );

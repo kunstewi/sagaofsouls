@@ -4,16 +4,7 @@ import Blocks from "../components/ui/Blocks";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-
-const questions = [
-  ["How do we check your availability?", "Send us your wedding date, venue or city, and a list of the celebrations you’re planning. If your dates are flexible, include the options you’re considering."],
-  ["Can we book both photos and a film?", "Yes, we photograph and film weddings. Tell us which events you’d like covered and whether you want both formats for each one."],
-  ["What should we include in a quote request?", "Along with your dates and venues, share the approximate guest count, the start and end times of each event, and any extras you have in mind, like a pre-wedding shoot."],
-  ["Where should we shoot our pre-wedding photos?", "Start with a place that means something to you. The café where you met or a familiar stretch of coastline can make the photographs feel like yours. Check whether the location requires permission for a shoot."],
-  ["What if we’re shy in front of the camera?", "You don’t need to practise poses. Try taking a walk together or telling each other a story. It gives you something familiar to do while we capture the little moments in between."],
-  ["How can we plan family portraits?", "Make a short list of the groups you’d love to have together. Ask someone who knows both families to gather everyone, and choose a time when the people on your list will be nearby."],
-  ["Do you work on projects beyond weddings?", "Yes. We also make music videos and photograph corporate events, teams, products and workplaces. Share your brief, intended audience and ideal shoot date when you get in touch."],
-];
+import { mascotImages, questions } from "../data/faq";
 
 export default function Faq() {
   const [open, setOpen] = useState<number | null>(null);
@@ -62,9 +53,9 @@ export default function Faq() {
             Frequently asked <br /><em className="text-primary">questions</em>
           </h1>
           <div className="group/mascot relative mx-auto mt-[18px] w-[110px] mix-blend-multiply hue-rotate-[133deg] saturate-120 min-[801px]:mt-9 min-[801px]:w-[min(72%,245px)] motion-safe:data-[wave=true]:animate-[faq-bob_.45s_ease-in-out_2] [&_img]:h-auto [&_img]:w-full" aria-hidden="true" data-wave={wave}>
-            <Image unoptimized src="/faq/M0.webp" width={497} height={580} alt="" />
-            <Image unoptimized src="/faq/M1.webp" width={497} height={332} alt="" className="absolute inset-0 opacity-0 group-has-[.faq-list:hover]/card:opacity-100 group-has-[.faq-list:focus-within]/card:opacity-100" />
-            <Image unoptimized src="/faq/M2.webp" width={497} height={332} alt="" className="absolute inset-0 opacity-0 group-data-[wave=true]/mascot:opacity-100" />
+            <Image unoptimized src={mascotImages.idle} width={497} height={580} alt="" />
+            <Image unoptimized src={mascotImages.hover} width={497} height={332} alt="" className="absolute inset-0 opacity-0 group-has-[.faq-list:hover]/card:opacity-100 group-has-[.faq-list:focus-within]/card:opacity-100" />
+            <Image unoptimized src={mascotImages.wave} width={497} height={332} alt="" className="absolute inset-0 opacity-0 group-data-[wave=true]/mascot:opacity-100" />
           </div>
         </div>
         <div className="faq-list">

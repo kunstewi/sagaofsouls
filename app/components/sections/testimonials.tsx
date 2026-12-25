@@ -1,10 +1,11 @@
+import type { Testimonial } from "@/app/types/testimonials";
 import Image from "next/image";
 import { testimonials } from "../../data/testimonials";
 
 const middle = Math.floor(testimonials.length / 2);
 const rows = [testimonials.slice(0, middle), testimonials.slice(middle)];
 
-function ReviewCard({ profile, name, username, body }: (typeof testimonials)[number]) {
+function ReviewCard({ profile, name, username, body }: Testimonial) {
   return (
     <figure className="flex w-[min(85vw,24rem)] shrink-0 flex-col gap-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 text-foreground transition-colors hover:border-primary/50">
       <figcaption className="flex items-center gap-3">

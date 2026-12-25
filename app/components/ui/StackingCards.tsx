@@ -1,15 +1,11 @@
 "use client";
 
+import type { StackingCardItemProps, StackingCardsProps } from "@/app/types/stackingCards";
 // Adapted from Khoa Phan's Stacking Cards (https://www.pldkhoa.dev).
-import { Children, useRef, type ReactNode } from "react";
-import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { Children, useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 
-function StackingCardItem({ children, index, count, progress }: {
-  children: ReactNode;
-  index: number;
-  count: number;
-  progress: MotionValue<number>;
-}) {
+function StackingCardItem({ children, index, count, progress }: StackingCardItemProps) {
   const scale = useTransform(
     progress,
     [index / count, 1],
@@ -28,7 +24,7 @@ function StackingCardItem({ children, index, count, progress }: {
   );
 }
 
-export default function StackingCards({ children }: { children: ReactNode }) {
+export default function StackingCards({ children }: StackingCardsProps) {
   const target = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target,
