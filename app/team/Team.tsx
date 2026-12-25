@@ -94,14 +94,32 @@ const Team = () => {
             </h1>
           </motion.div>
           <div className="w-full px-5 sm:px-[max(20px,3vw)]">
-            <div className="relative mx-auto aspect-video w-full max-w-[min(96rem,150svh)] overflow-hidden rounded-2xl">
+            <svg aria-hidden="true" width="0" height="0" className="absolute">
+              <defs>
+                <clipPath id="team-photo" clipPathUnits="objectBoundingBox">
+                  <path d="
+                    M .06 0 H .94 Q 1 0 1 .09
+                    V .25 Q 1 .32 .965 .333 Q 1 .346 1 .416
+                    V .584 Q 1 .654 .965 .667 Q 1 .68 1 .75
+                    V .91 Q 1 1 .94 1 H .06 Q 0 1 0 .91
+                    V .75 Q 0 .68 .035 .667 Q 0 .654 0 .584
+                    V .416 Q 0 .346 .035 .333 Q 0 .32 0 .25
+                    V .09 Q 0 0 .06 0 Z"
+                  />
+                </clipPath>
+              </defs>
+            </svg>
+            <div
+              className="relative mx-auto aspect-video w-full max-w-[min(96rem,150svh)]"
+              style={{ clipPath: "url(#team-photo)" }}
+            >
               <Image
                 src="/team.jpeg"
                 alt="Group gathered around a vintage car at an outdoor wedding"
                 fill
                 preload
                 sizes="(min-width: 1640px) 1536px, 94vw"
-                className="object-cover object-[50%_70%]"
+                className="object-cover object-[50%_70%] transition-[filter] duration-300 hover:grayscale"
               />
             </div>
           </div>
