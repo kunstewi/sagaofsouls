@@ -1,5 +1,5 @@
 import { Building2, Clapperboard, Heart, Store, type LucideIcon } from "lucide-react";
-import StackingCards from "../ui/stacking-cards";
+import StackingCards from "../ui/StackingCards";
 
 const services = [
   {

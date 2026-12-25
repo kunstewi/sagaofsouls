@@ -1,6 +1,6 @@
 import CTASection from "./components/sections/CTASection";
-import Testimonials from "./components/sections/testimonials";
-import Services from "./components/sections/services";
+import Testimonials from "./components/sections/Testimonials";
+import Services from "./components/sections/Services";
 import CoupleSearch from "./components/ui/CoupleSearch";
 import { PerspectiveGallery } from "./components/sections/PerspectiveGallery";
 import YouTubePlayer from "./components/sections/YouTubePlayer";

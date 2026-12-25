@@ -1,5 +1,5 @@
-import Footer from "./components/layout/Footer";
-import Navbar from "./components/layout/Navbar";
+import Footer from "./components/sections/Footer";
+import Navbar from "./components/sections/Navbar";
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
