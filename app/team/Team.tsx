@@ -105,7 +105,11 @@ const Team = () => {
                   </clipPath>
                 </defs>
               </svg>
-              <div
+              <motion.div
+                initial={{ y: 40, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] }}
                 className="relative mx-auto aspect-video w-full max-w-[min(96rem,150svh,calc((93svh_-_var(--title-size)_-_5.5rem_-_env(safe-area-inset-bottom))*16/9))]"
                 style={{ clipPath: "url(#team-photo)" }}
               >
@@ -117,7 +121,7 @@ const Team = () => {
                   sizes="(min-width: 1640px) 1536px, 94vw"
                   className="object-cover object-[50%_70%] transition-[filter] duration-300 hover:grayscale"
                 />
-              </div>
+              </motion.div>
             </div>
           </div>
           <motion.h2
